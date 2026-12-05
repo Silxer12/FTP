@@ -1,0 +1,17 @@
+{
+    "home": {
+        "category": "FTP",
+        "title": "Home",
+        "searchTerms": "home ftp"
+    },
+    "settings": {
+        "category": "FTP",
+        "title": "Settings",
+        "searchTerms": "option options setting settings ftp"
+    },
+    "txteditor": {
+        "category": "File Editor",
+        "title": "TXT Editor",
+        "searchTerms": "txt editor text editor file editor"
+    }
+}

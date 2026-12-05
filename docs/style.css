@@ -1,3 +1,233 @@
 main {
 	text-align: center;
 }
+
+h1 {
+	margin-top: 0px;
+}
+
+#mainContent {
+	height: 100%;
+	width: 100%;
+}
+
+.top-line {
+	display: flex;
+}
+
+
+.side-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn {
+    margin-top: 3px;
+    margin-right: 3px;
+
+    width: 5vh;
+    height: 5vh;
+    max-width: 45px;
+    max-height: 45px;
+    min-width: 25px;
+    min-height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0px;
+    z-index: 999;
+
+    border: 2px solid #808080;
+    border-radius: 3px;
+    background-color: var(--bg);
+}
+
+.btn img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+    filter: invert(50%); /* neutral gray from black */
+}
+
+.btn:hover {
+    background-color: var(--button-hover);
+}
+
+.side-menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+
+    width: 20vw;
+    height: 100dvh; /* dvh used here for mobile users */
+
+    z-index: 998;
+    padding: 5px;
+
+    resize: none;
+    overflow: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+    border-left: 1px solid var(--text);
+
+    box-shadow: -10px 0px 20px 10px rgba(0, 0, 0, 0.5);
+}
+
+.side-menu h1 {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 4px 8px;
+}
+
+.tool-list {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+
+    gap: 6px;
+    padding: 8px 4px 8px 5px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border-top: 1px solid var(--footer-text);
+}
+
+.tool-button {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+
+    align-items: flex-start;
+    gap: 3px;
+
+    width: 100%;
+    padding: 9px 9px;
+
+    border: 1px solid var(--text);
+    border-radius: 10px;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+.tool-button:hover,
+.tool-button:focus-visible {
+    background: var(--button-hover);
+}
+
+.tool-button-title {
+    font-size: 1rem;
+}
+
+.tool-button-category {
+    color: var(--footer-text);
+    font-size: 0.8rem;
+}
+
+.side-menu-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    left: 0px;
+    width: 12px;
+
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.side-menu[hidden] {
+    display: none;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.setting-select {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--text);
+
+    background: var(--bg);
+    color: var(--text);
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.side-menu .close-btn {
+    background-color: var(--bg);
+    color: var(--text);
+
+    border: 1px solid var(--text);
+    border-radius: 3px;
+}
+
+footer[hidden] {
+    display: none;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 0.5%;
+    box-sizing: border-box;
+    
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    border-top: 1px solid var(--footer-text);
+
+    font-size: 13px;
+    font-family: Helvetica, sans-serif;
+
+    box-shadow: 0px 5px 10px 7px rgba(0, 0, 0, 0.3);
+}
+
+a,
+a:visited {
+    /* make the footer links look neat */
+	color: var(--link);
+	text-decoration: none;
+}
+
+.search {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+
+    align-items: flex-start;
+    gap: 3px;
+
+    width: 100%;
+    padding: 5px 5px;
+
+    border: 1px solid var(--text);
+    border-radius: 5px;
+
+    background: var(--bg);
+    color: var(--text);
+}

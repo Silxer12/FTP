@@ -1,26 +1,15 @@
-const settingsMenu = document.getElementById("settingsMenu");
-const footerE = document.getElementById("footer");
-
-const themeSet = document.getElementById("themeSet");
-const footerSet = document.getElementById("footerSet");
-
 var theme = localStorage.getItem("theme") ?? "system";
-var footer = localStorage.getItem("footer") === "true";
+var footerHidden = localStorage.getItem("footer") === "true";
 
-var settingsHidden = true;
-
-document.getElementById("settingsBtn").addEventListener("click", toggleSettings);
-document.getElementById("closeBtn").addEventListener("click", toggleSettings);
+// === LOCAL DATA ===
 
 function loadLD() {
     theme = localStorage.getItem("theme") ?? "system";
-    footer = localStorage.getItem("footer") === "true";
+    footerHidden = localStorage.getItem("footer") === "true";
 
-    setTheme(theme); 
-    themeSet.value = theme;
+    setTheme(theme);
 
-    footerE.hidden = footer;
-    footerSet.checked = footer;
+    footer.hidden = footerHidden;
 }
 
 function onDOMReady(callback) {
@@ -35,6 +24,8 @@ onDOMReady(() => { loadLD() });                                     // load loca
 window.addEventListener('pageshow', () => { onDOMReady(loadLD) });  // on page showing
 window.addEventListener('storage', loadLD);                         // when other tabs change settings
 
+// === THEME ===
+
 function toggleTheme() {
     if (theme == "light") {
         document.documentElement.dataset.theme = "dark";
@@ -45,8 +36,6 @@ function toggleTheme() {
         localStorage.setItem("theme", "light");
         theme = "light";
     }
-
-    themeSet.value = theme;
 }
 
 function setTheme(themeSel) {
@@ -89,6 +78,8 @@ systemTheme.addEventListener('change', function() {
     }
 });
 
+// === SHORTCUTS ===
+
 // Ctrl+Shift+D for switching theme
 document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
@@ -102,32 +93,8 @@ document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
     e.preventDefault();
     
-    footer = !footer;
-    localStorage.setItem("footer", footer);
-    footerE.hidden = footer;
-    footerSet.checked = footer;
+    footerHidden = !footerHidden;
+    localStorage.setItem("footer", footerHidden);
+    footer.hidden = footerHidden;
     
 }});
-
-function toggleSettings() {
-    settingsHidden = !settingsHidden;
-    settingsMenu.hidden = settingsHidden;
-}
-
-document.addEventListener('keydown', function(e) {
-    if (e.key == 'Escape') {
-        settingsHidden = true;
-        settingsMenu.hidden = true;
-    }
-});
-
-// look for changes in settings
-themeSet.addEventListener('change', function(e) {
-    setTheme(e.target.value);
-});
-
-footerSet.addEventListener('change', function(e) {
-    footer = e.target.checked;
-    localStorage.setItem("footer", footer);
-    footerE.hidden = footer;
-});

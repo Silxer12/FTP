@@ -6,18 +6,13 @@ body {
     margin: 0;
 }
 
-main {
-    height: 100%;
-    display: flex;
-	flex-direction: column;
-}
-
 textarea {
     box-sizing: border-box; 
-    padding: 0.5%; /* add some padding to make it not cutoff a little at edges */
+    padding: 5px; /* add some padding to make it not cutoff a little at edges */
 
     /* take up all the body that isnt the footer */
     width: 100%;
+    height: 100%;
     flex: 1;
 
     /* make it look neat and readable */
@@ -47,5 +42,5 @@ textarea {
 }
 
 .import-overlay[hidden] {
-    display: none;
+    display: flex;
 }

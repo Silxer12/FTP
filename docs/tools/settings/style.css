@@ -1,0 +1,15 @@
+body {
+    overflow: hidden; /* disable scrolling */
+
+    /* take up whole page */
+	height: 100vh;
+    margin: 0;
+}
+
+input[type="checkbox"] {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid var(--text);
+}

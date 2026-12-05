@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self';">
-    <title>FTP Tool Hub</title>
+    <title>FTP | No Tool</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="shared/style.css">
@@ -12,37 +11,24 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon.png">
 </head>
 <body>
-    <button class="settings-btn" id="settingsBtn">
-		<img src="assets/settings-icon.png" alt="">
-	</button>
+    <div class="side-container">
+        <button class="btn" id="sideMenuBtn">
+            <img src="assets/menu.png" alt="Menu">
+        </button>
 
-	<aside id="settingsMenu" class="side-menu" hidden>
-		<button id="closeBtn" class="close-btn">Close Settings</button>
+        <aside id="sideMenu" class="side-menu" hidden>
 
-		<div class="settings-section">
-			<label for="themeSet">Theme</label>
+            <div class="side-menu-resize-handle" id="sideMenuResizeHandle" title="Drag to resize menu"></div>
 
-			<select id="themeSet" class="setting-select">
-				<option value="system">System</option>
-				<option value="light">Light</option>
-				<option value="dark">Dark</option>
-			</select>
-		</div>
-
-        <div class="settings-section">
-			<label>
-                <input type="checkbox" id="footerSet">
-                Hide footer
-            </label>
-		</div>
-	</aside>
-
-    <main>
-        <h1> FTP Tool Hub </h1>
-        <h3> Select a tool below to get started! </h3>
-
-        <a href="tools/txteditor/index.html">TXT Editor</a> <p>
-    </main>
+            <h1>FTP</h1>
+            
+            <input class="search" id="search" type="search" placeholder="Search for tools here..."></input>
+            <div class="tool-list" id="toolList"></div>
+            
+        </aside>
+    </div>
+    
+    <main id="mainContent"></main>
     
     <footer id="footer">
         <div>
@@ -52,5 +38,6 @@
 	</footer>
 
 </body>
+<script src="script.js"></script>
 <script src="shared/script.js"></script>
 </html>
