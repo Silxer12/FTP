@@ -14,15 +14,15 @@ themeSel.addEventListener('change', (e) => {
 
 window.addEventListener('storage', (e) => {
     syncFromStorage();
-});
+}, { signal: window.toolScriptSignal });
 
 window.addEventListener('pageshow', (e) => {
     syncFromStorage();
-});
+}, { signal: window.toolScriptSignal });
 
 document.addEventListener('DOMContentLoaded', () => {
     syncFromStorage();
-});
+}, { signal: window.toolScriptSignal });
 
 function syncFromStorage() {
     footerSel.checked = localStorage.getItem("footer") === "true";

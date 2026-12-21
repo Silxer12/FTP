@@ -11,6 +11,16 @@ h1 {
 	width: 100%;
 }
 
+#toolLoadingOverlay {
+    font-size: 5em;
+
+    text-align: center;
+    align-content: center;
+
+    height: 100%;
+    width: 100%;
+}
+
 .top-line {
 	display: flex;
 }

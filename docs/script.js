@@ -3,6 +3,11 @@ const mainContent = document.getElementById("mainContent");
 const searchBar = document.getElementById("search");
 const toolListEl = document.getElementById("toolList");
 
+const toolLoadingOverlay = document.getElementById("toolLoadingOverlay");
+let activeToolScript = null;
+let activeToolController = null;
+let toolLoadId = 0;
+
 var theme = localStorage.getItem("theme") ?? "system";
 var footerHidden = localStorage.getItem("footer") === "true";
 
@@ -54,8 +59,20 @@ async function loadToolList() {
 }
 
 async function loadTool(folder) {
+    const loadId = ++toolLoadId;
+
+    activeToolController?.abort();
+    activeToolController = null;
+    activeToolScript?.remove();
+    activeToolScript = null;
+
+    mainContent.hidden = true;
+    toolLoadingOverlay.hidden = false;
+
     const response = await fetch(`tools/${folder}/index.html`);
     const html = await response.text();
+
+    if (loadId !== toolLoadId) return;
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, "text/html");
@@ -72,29 +89,19 @@ async function loadTool(folder) {
         document.head.appendChild(link);
     }
 
-    function loadJS(src) {
-        return new Promise((resolve, reject) => {
-            if (document.querySelector(`script[src="${src}"]`)) {
-                resolve();
-                return;
-            }
-
-            const script = document.createElement("script");
-            script.src = src;
-            script.onload = resolve;
-            script.onerror = reject;
-
-            document.body.appendChild(script);
-        });
-    }
-
     loadCSS("shared/shared.css");
     loadCSS(`tools/${folder}/style.css`);
 
-    const toolScript = document.createElement("script");
-    toolScript.src = `tools/${folder}/script.js`;
-    toolScript.async = false;
-    document.body.appendChild(toolScript);
+    activeToolController = new AbortController();
+    window.toolScriptSignal = activeToolController.signal;
+
+    activeToolScript = document.createElement("script");
+    activeToolScript.type = "module";
+    activeToolScript.src = `tools/${folder}/script.js?load=${loadId}`;
+    document.body.appendChild(activeToolScript);
+
+    mainContent.hidden = false;
+    toolLoadingOverlay.hidden = true;
 };
 
 async function loadFromParam() {

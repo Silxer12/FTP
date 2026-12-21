@@ -35,7 +35,7 @@ document.addEventListener('keydown', function(e) {
     e.preventDefault();
     
     saveAsContent();
-}});
+}}, { signal: window.toolScriptSignal });
 
 async function saveAsContent() {
     try {
@@ -135,4 +135,4 @@ document.addEventListener('keydown', async (e) => {
         }
     }
   }
-});
+}, { signal: window.toolScriptSignal });
