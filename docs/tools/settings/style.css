@@ -6,10 +6,72 @@ body {
     margin: 0;
 }
 
-input[type="checkbox"] {
+.settings-table {
+    width: 50%;
+    margin-top: 20px;
+    padding: 0 10px;
+    box-sizing: border-box;
+
+    visibility: visible;
+    justify-self: center;
+}
+
+.settings-item {
+    display: table-row;
+    margin-bottom: 15px;
+}
+
+.settings-label {
+    display: table-cell;
+    width: auto;
+    padding-right: 20px;
+
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.settings-control {
+    display: table-cell;
+    width: auto;
+    vertical-align: middle;
+}
+
+.settings-item input[type="checkbox"] {
     width: 1.5em;
     height: 1.5em;
     vertical-align: middle;
     cursor: pointer;
     border: 1px solid var(--text);
+}
+
+.settings-item select {
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--text);
+
+    background: var(--bg);
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.settings-item select:hover {
+    background: var(--button-hover);
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    margin-bottom: 8px;
+
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.settings-section h2 {
+    letter-spacing: 0.5px;
+    color: var(--footer-text);
+    margin-bottom: 4px;
 }

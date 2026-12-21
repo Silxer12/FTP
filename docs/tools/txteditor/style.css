@@ -42,5 +42,5 @@ textarea {
 }
 
 .import-overlay[hidden] {
-    display: flex;
+    display: none;
 }

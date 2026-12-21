@@ -70,7 +70,7 @@ function setTheme(themeSel) {
 
 }
 
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
 systemTheme.addEventListener('change', function() {
     if (theme == "system") {
@@ -84,17 +84,31 @@ systemTheme.addEventListener('change', function() {
 document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
     e.preventDefault();
-    
     toggleTheme();
-}});
+
+    syncSettingsSelectors();
+  }
+});
 
 // Ctrl+Shift+F for toggling footer
 document.addEventListener('keydown', function(e) {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'f') {
     e.preventDefault();
-    
+
     footerHidden = !footerHidden;
     localStorage.setItem("footer", footerHidden);
     footer.hidden = footerHidden;
-    
-}});
+
+    syncSettingsSelectors();
+  }
+});
+
+syncSettingsSelectors = () => {
+    if (footerSel) {
+        footerSel.checked = localStorage.getItem("footer") === "true";
+    }
+
+    if (themeSel) {
+        themeSel.value = localStorage.getItem("theme") ?? "light";
+    }
+};

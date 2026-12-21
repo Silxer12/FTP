@@ -91,8 +91,10 @@ async function loadTool(folder) {
     loadCSS("shared/shared.css");
     loadCSS(`tools/${folder}/style.css`);
 
-    await loadJS("shared/script.js");
-    await loadJS(`tools/${folder}/script.js`);
+    const toolScript = document.createElement("script");
+    toolScript.src = `tools/${folder}/script.js`;
+    toolScript.async = false;
+    document.body.appendChild(toolScript);
 };
 
 async function loadFromParam() {
@@ -113,6 +115,8 @@ async function loadFromParam() {
 
 loadToolList();
 loadFromParam();
+
+document.getElementById("settingsBtn").addEventListener("click", () => { loadTool("settings") });
 
 searchBar.addEventListener("input", function(e) {
     loadToolList();

@@ -12,8 +12,20 @@
 </head>
 <body>
 	<h1>Settings</h1>
-    Yeah imma be fr just use Ctrl+Shift+D to toggle dark mode and Ctrl+Shift+F for the footer rn
-</body>
-<script src="script.js"></script>
-<script src="../../shared/script.js"></script>
+
+    <table class="settings-table">
+        <tr class="settings-item">
+            <th>Hide Footer</th>
+            <td><input type="checkbox" class="settings-control" id="footerSel"></td>
+        </tr>
+
+        <tr class="settings-item">
+            <th>Theme</th>
+            <td><select name="theme" class="settings-control" id="themeSel">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+            </select></td>
+        </tr>
+    </table>
 </html>

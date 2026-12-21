@@ -231,3 +231,8 @@ a:visited {
     background: var(--bg);
     color: var(--text);
 }
+
+.sm-top {
+    display: flex;
+    justify-content: space-between;
+}
