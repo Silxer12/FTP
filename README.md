@@ -14,7 +14,7 @@ This project is directly from my hatred of "free" and "no sign up" websites that
     - [X] Footer Toggle
 - [X] Global and consistent CSS styling
 - [X] Favicon
-- [ ] Search Tools through name or category
+- [X] Search Tools through name or category
 - [ ] Tool specific instructions/information
 
 ### Tools (No Particular Order)
