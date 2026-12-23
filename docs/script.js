@@ -13,8 +13,6 @@ var footerHidden = localStorage.getItem("footer") === "true";
 
 // === CONTENT ===
 
-const params = new URLSearchParams(window.location.search);
-
 async function getTools() {
     const toolsResponse = await fetch("tools/tools.json");
     const toolsJ = await toolsResponse.json();
@@ -105,6 +103,7 @@ async function loadTool(folder) {
 };
 
 async function loadFromParam() {
+    const params = new URLSearchParams(window.location.search);
     const toolsJSON = await getTools();
 
     if (params.has("tool")) {
@@ -123,9 +122,16 @@ async function loadFromParam() {
 loadToolList();
 loadFromParam();
 
-document.getElementById("settingsBtn").addEventListener("click", () => { loadTool("settings") });
+document.getElementById("settingsBtn").addEventListener("click", () => { 
+    history.pushState({ tool: "settings" }, "", `?tool=${encodeURIComponent("settings")}`);
+    loadTool("settings") 
+});
 
-searchBar.addEventListener("input", function(e) {
+window.addEventListener('popstate', (e) => {
+    loadFromParam();
+});
+
+searchBar.addEventListener("input", (e) => {
     loadToolList();
 });
 
